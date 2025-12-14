@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCqueens Automotive | Future of Urban Sport</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #0a0a0a;       /* Obsidian Black */
+            --bg-card: #141414;       /* Dark Grey */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #00f0ff;        /* Electric Cyan */
+            --accent-glow: rgba(0, 240, 255, 0.4);
+            --border: #333333;
+            --transition: all 0.4s ease;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 100px 0; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span { color: var(--accent); }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%); /* Futuristic shape */
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: #fff;
+            box-shadow: 0 0 25px rgba(255,255,255,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        nav.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 3px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-menu { display: flex; gap: 40px; }
+
+        .nav-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover { color: var(--accent); }
+        .nav-link:hover::after { width: 100%; }
+
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            -webkit-text-stroke: 1px var(--text-main);
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-btns { display: flex; gap: 20px; }
+
+        /* --- PRODUCT SECTION --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            group: cursor;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img { filter: grayscale(0%); }
+
+        .card-body { padding: 25px; }
+
+        .card-type {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .card-title { font-size: 1.5rem; margin-bottom: 15px; }
+
+        .card-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+        }
+
+        .spec-item { text-align: center; }
+        .spec-item span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+        .spec-item strong { font-family: 'Orbitron'; font-size: 1rem; }
+
+        .card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .view-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px;
+            cursor: pointer;
+            font-family: 'Orbitron';
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .card:hover .view-btn {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        /* --- PARTNERSHIP SECTION --- */
+        .partnership-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .partner-text, .partner-form { flex: 1; min-width: 300px; }
+
+        .partner-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-list { margin-top: 30px; }
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .feature-list i { color: var(--accent); }
+
+        .form-group { margin-bottom: 25px; }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            color: var(--text-main);
+            font-family: 'Inter';
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-select { color: var(--text-muted); }
+        .form-select option { background-color: var(--bg-card); color: var(--text-main); }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        /* --- ABOUT US --- */
+        #about {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 70%);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box h4 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-box p { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            padding: 50px 0;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links a {
+            margin-left: 20px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .social-links a:hover { color: var(--accent); }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show { opacity: 1; }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            width: 90%;
+            max-width: 900px;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+            z-index: 10;
+        }
+
+        .modal-img {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .modal-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-specs-list {
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-specs-list li {
+            border-left: 2px solid var(--accent);
+            padding-left: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            
+            .hamburger { display: block; color: var(--text-main); }
+            
+            .nav-menu {
+                position: fixed;
+                top: -100%;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(10,10,10,0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s;
+            }
+
+            .nav-menu.active { top: 0; }
+            .nav-link { font-size: 1.5rem; }
+
+            .hero-btns { flex-direction: column; width: 100%; }
+            .btn { width: 100%; text-align: center; }
+
+            .modal-content { flex-direction: column; height: 90vh; overflow-y: auto; }
+            .modal-img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">MC<span>queens</span></a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#product" class="nav-link">The Fleet</a></li>
+                <li><a href="#partnership" class="nav-link">Partnership</a></li>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="container hero-content">
+            <h4>Welcome to the Future</h4>
+            <h1>Rule The<br><span>Night City</span></h1>
+            <p>Perpaduan sempurna estetika timeless dan performa listrik masa depan. Diciptakan khusus untuk penakluk jalanan urban.</p>
+            <div class="hero-btns">
+                <a href="#product" class="btn btn-primary">Explore Fleet</a>
+                <a href="#partnership" class="btn btn-outline">Partnership</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="product" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Take a Look at Our <span>Sportcars</span></h2>
+                <p>Choose Your Car Specs.</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Q-Rogue" class="card-img">
+                    <div class="card-body">
+                        <span class="card-type">Urban Sprinter</span>
+                        <h3 class="card-title">MCqueens Q-Rogue</h3>
+                        <div class="card-specs">
+                            <div class="spec-item">
+                                <span>0-100</span>
+                                <strong>4.2s</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Range</span>
+                                <strong>450km</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Power</span>
+                                <strong>320hp</strong>
+                            </div>
+                        </div>
+                        <span class="card-price">IDR 850 Jt</span>
+                        <button class="view-btn" onclick="openModal('Q-Rogue', 'Urban Sprinter', '850.000.000', 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80', ['Dual Motor AWD', 'Autopilot Ready', '15-inch Touchscreen'])">Detail & Order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Q-Noble" class="card-img">
+                    <div class="card-body">
+                        <span class="card-type">Grand Tourer</span>
+                        <h3 class="card-title">MCqueens Q-Noble</h3>
+                        <div class="card-specs">
+                            <div class="spec-item">
+                                <span>0-100</span>
+                                <strong>3.5s</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Range</span>
+                                <strong>600km</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Power</span>
+                                <strong>550hp</strong>
+                            </div>
+                        </div>
+                        <span class="card-price">IDR 1.5 M</span>
+                        <button class="view-btn" onclick="openModal('Q-Noble', 'Grand Tourer', '1.500.000.000', 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80', ['Nappa Leather Interior', 'Premium Sound System', 'Air Suspension'])">Detail & Order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80" alt="Q-Monarch" class="card-img">
+                    <div class="card-body">
+                        <span class="card-type">Hyper Sport</span>
+                        <h3 class="card-title">MCqueens Q-Monarch</h3>
+                        <div class="card-specs">
+                            <div class="spec-item">
+                                <span>0-100</span>
+                                <strong>2.1s</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Range</span>
+                                <strong>500km</strong>
+                            </div>
+                            <div class="spec-item">
+                                <span>Power</span>
+                                <strong>1020hp</strong>
+                            </div>
+                        </div>
+                        <span class="card-price">IDR 3.2 M</span>
+                        <button class="view-btn" onclick="openModal('Q-Monarch', 'Hyper Sport', '3.200.000.000', 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80', ['Carbon Fiber Body', 'Track Mode', 'Active Aerodynamics'])">Detail & Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partnership" class="section-padding" style="background-color: #0f0f0f;">
+        <div class="container">
+            <div class="partnership-layout">
+                <div class="partner-text">
+                    <h3>Drive The <span>Future</span> With Us</h3>
+                    <p style="color: #aaa; margin-bottom: 20px;">Bergabunglah dengan kami. MCqueens mencari visioner yang siap dengan inovasi sports car yang sustainable. Masa depan otomotif Indonesia ada di tangan kalian.</p>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-bolt"></i> <span>Teknologi EV Terdepan</span></li>
+                        <li><i class="fas fa-chart-line"></i> <span>ROI Bisnis Menjanjikan</span></li>
+                        <li><i class="fas fa-network-wired"></i> <span>Dukungan Ekosistem Luas</span></li>
+                    </ul>
+                </div>
+
+                <div class="partner-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Email Bisnis" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Perusahaan / Dealer" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-select" required>
+                                <option value="" disabled selected>Jenis Kerjasama</option>
+                                <option value="dealer">Authorized Dealer</option>
+                                <option value="investor">Investor</option>
+                                <option value="supplier">Parts Supplier</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-textarea" rows="3" placeholder="Pesan Anda"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Initiate Contact</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container about-content">
+            <div class="section-header">
+                <h2>The <span>Legacy</span></h2>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                Lahir dari ambisi untuk mendefinisikan ulang urban mobility. MCqueens bukan sekadar produsen mobil listrik; kami adalah arsitek pengalaman berkendara.
+                <br><br>
+                Visi kami jelas: Menghapus batas antara mesin dan pengemudi melalui inovasi ramah lingkungan, efisiensi energi mutakhir, dan desain yang tak lekang oleh waktu.
+            </p>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h4>0%</h4>
+                    <p>Emissions</p>
+                </div>
+                <div class="stat-box">
+                    <h4>100%</h4>
+                    <p>Electric</p>
+                </div>
+                <div class="stat-box">
+                    <h4>24/7</h4>
+                    <p>Connectivity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo" style="font-size: 1.4rem;">MC<span>queens</span></div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="color: #555; font-size: 0.8rem;">&copy; 2024 MCqueens Automotive. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="" alt="Car Detail" class="modal-img">
+            <div class="modal-details">
+                <span id="modalType" style="color: var(--accent); text-transform: uppercase; font-size: 0.9rem;">Type</span>
+                <h2 id="modalTitle" style="font-size: 2.5rem; margin-bottom: 10px;">Model Name</h2>
+                <h3 id="modalPrice" style="color: #fff; margin-bottom: 20px;">Price</h3>
+                
+                <p style="color: #aaa; margin-bottom: 10px;">Key Specifications:</p>
+                <ul id="modalSpecs" class="modal-specs-list">
+                    </ul>
+
+                <button class="btn btn-primary" onclick="alert('Terima kasih. Tim sales kami akan menghubungi Anda untuk proses Pre-Order.')">Pre-Order Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-times');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.querySelector('i').classList.remove('fa-times');
+                hamburger.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // 3. Modal Logic
+        const modal = document.getElementById('carModal');
+        
+        function openModal(title, type, price, img, specs) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalType').innerText = type;
+            document.getElementById('modalPrice').innerText = 'Est. IDR ' + price;
+            document.getElementById('modalImg').src = img;
+            
+            const specsList = document.getElementById('modalSpecs');
+            specsList.innerHTML = ''; // Clear previous specs
+            specs.forEach(spec => {
+                const li = document.createElement('li');
+                li.innerText = spec;
+                specsList.appendChild(li);
+            });
+
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
